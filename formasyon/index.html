@@ -756,16 +756,16 @@
             label: "Bölüm Sonu Değerlendirme (1/3) • Stajyer Öğretmenin İlk Sınavı",
             scenario: `Formasyon stajında ilk kez 40 dakikalık derse girecek olan Zeynep, geceden özenle bir plan hazırlar:
               <ul>
-                <li>Öğrencilerin ilgisini çekmek için dersin ilk 10 dakikasında konuyla ilgisi olmayan ama çok komik bir video izletmeye karar verir.</li>
-                <li>Asıl konuyu çok hızlı anlatıp, son 25 dakikayı okulun bilgisayar laboratuvarında yapay zekâ uygulamaları yaptırmaya ayırır.</li>
-                <li>Sabah okula gittiğinde laboratuvardaki bilgisayarların çoğunun bozuk olduğunu öğrenir; alternatif bir planı olmadığı için dersi doğaçlama anlatmak zorunda kalır ve ders bittiğinde konunun yarısı bitmemiştir.</li>
+                <li>Öğrencilerin ilgisini çekmek için dersin ilk 10 dakikasında konuyla ilgisi olmayan ama çok popüler bir video izletmeye karar verir.</li>
+                <li>Asıl konuyu hızlıca özetleyip, son 25 dakikayı okulun bilgisayar laboratuvarında etkileşimli simülasyon uygulamaları yaptırmaya ayırır.</li>
+                <li>Sabah okula gittiğinde laboratuvardaki bilgisayarların çoğunun bakımda olduğunu öğrenir; alternatif bir planı olmadığı için dersi doğaçlama anlatmak zorunda kalır ve ders bittiğinde konunun yarısı bitmemiştir.</li>
               </ul>`,
             prompt: "1. bölümde ele alınan etkili planlama ve öğretim tasarımı ölçütlerine göre Zeynep’in bu planındaki temel eksiklikler nelerdir?",
             options: [
-              "Sadece öğrenci isimlerini önceden ezberlememesi ve tahta kalemi getirmemesi",
+              "Dersin girişinde güdüleme amacıyla görsel-işitsel materyal kullanması ve uygulama süresini teorik anlatımdan uzun tutması",
               "Kazanımlardan sapma ve zaman kaybına yol açan etkinlik seçmesi, okulun donanım olanaklarını kontrol etmemesi ve beklenmedik durumlara karşı esnek bir alternatif planlamaması",
-              "Dersin ilk dakikalarında dikkat çekmeye çalışması ve bilgisayar laboratuvarını kullanmak istemesi",
-              "Planı yazılı olarak hazırlaması ve süreyi bölümlere ayırmaya çalışması"
+              "Laboratuvar etkinliğini dersin girişine almak yerine geliştirme basamağına yerleştirmesi ve süreyi bölümlere ayırması",
+              "Öğrencilerin bireysel öğrenme hızlarını dikkate almadan ders planını önceden yazılı hale getirmesi ve sınıf içi doğaçlamaya izin vermemesi"
             ],
             correctIndex: 1,
             analysis: `<ul>
@@ -776,13 +776,13 @@
           },
           {
             label: "Bölüm Sonu Değerlendirme (2/3) • Plansız Dersin Zincirleme Etkisi",
-            scenario: `Mert, dersten önce hiçbir yazılı hazırlık yapmadan sınıfa girer. Öğrencilerin ön bilgilerini yoklamadan ve dersin hedeflerini paylaşmadan doğrudan konunun en karmaşık formüllerini tahtaya yazmaya başlar. Ders boyunca 38 dakika aralıksız düz anlatım yapar; öğrenciler neyle karşılaşacaklarını bilmedikleri için dersten kopar. Mert ise <em>"Şimdi hangi örneği versem?"</em> diye düşünmekten öğrencilerin anlamadığını fark etmez ve ölçme yapamadan ders biter.`,
+            scenario: `Mert, dersten önce hiçbir yazılı hazırlık yapmadan sınıfa girer. Öğrencilerin ön bilgilerini yoklamadan ve dersin hedeflerini paylaşmadan doğrudan konunun en karmaşık kavramlarını tahtaya yazmaya başlar. Ders boyunca 38 dakika aralıksız düz anlatım yapar; öğrenciler neyle karşılaşacaklarını bilmedikleri için dersten kopar. Mert ise <em>"Şimdi hangi örneği versem?"</em> diye düşünmekten öğrencilerin anlamadığını fark etmez ve ölçme yapamadan ders biter.`,
             prompt: "1. bölümdeki plansızlığın riskleri ve paydaşlara sağladığı yararlar tablosuna göre, Mert’in plansızlığı sınıfta hangi sonuçlara yol açmıştır?",
             options: [
               "Öğrencilerde bilişsel aşırı yük ve belirsizlik oluşmuş; yöntem tekdüzeliği nedeniyle aktif katılım sağlanamamış; öğretmen ise öğretim netliğini ve zaman yönetimini kaybetmiştir.",
-              "Ön bilgileri atlayarak doğrudan zor konuya girmesi öğrencilerin öz-düzenleme becerisini ve motivasyonunu artırmıştır.",
-              "Plansız doğaçlama yapması kurum açısından zaman ve kaynak ekonomisi sağlamıştır.",
-              "Sadece öğrencilerin derse geç kalmasına yol açmış, öğretmenin sınıf yönetimi ve ölçme sürecini etkilememiştir."
+              "Ön bilgileri atlayarak doğrudan üst düzey kavramlara geçmesi öğrencilerde bilişsel dengesizlik yaratarak keşfederek öğrenmeyi hızlandırmıştır.",
+              "Yazılı plana bağlı kalmadan doğaçlama anlatım yapması ders akışında pedagojik esnekliği ve zaman ekonomisini artırmıştır.",
+              "Konu bütünlüğü korunmuş ancak yalnızca ders sonu değerlendirme sorularının bir sonraki derse ertelenmesine neden olmuştur."
             ],
             correctIndex: 0,
             analysis: `<ul>
@@ -792,14 +792,14 @@
             </ul>`
           },
           {
-            label: "Bölüm Sonu Değerlendirme (3/3) • Yeni Atanan Öğretmenin Planlama Sırası",
-            scenario: `Ataması yeni yapılan Selin Öğretmen, ilk kez hazırlayacağı 40 dakikalık Günlük Ders Planı için masaya oturur. Önce internette gördüğü çok eğlenceli bir grup oyununu plana yazar, ardından bu oyuna uygun bir konu başlığı uydurur ve en son <em>"vakit kalırsa"</em> diye düşünerek 40 dakikanın 35 dakikasını bu oyuna ayırıp ölçme-değerlendirme bölümünü boş bırakır.`,
-            prompt: "Selin Öğretmen’in bu yaklaşımı Geriye Doğru Tasarım modeli, resmi ders planı hazırlama sırası ve ideal süre dağılımı açısından nasıl değerlendirilir?",
+            label: "Bölüm Sonu Değerlendirme (3/3) • Yeni Öğretim Tasarımcısının Planlama Sırası",
+            scenario: `Ders planı hazırlayan Selin, 40 dakikalık bir yükseköğretim/ortaöğretim oturumu için masaya oturur. Önce internette gördüğü dikkat çekici bir vaka tartışması etkinliğini plana yazar, ardından bu etkinliğe uyacak bir konu başlığı seçer ve en son <em>"vakit kalırsa"</em> diye düşünerek 40 dakikanın 35 dakikasını bu tek etkinliğe ayırıp ölçme-değerlendirme bölümünü boş bırakır.`,
+            prompt: "Selin’in bu yaklaşımı Geriye Doğru Tasarım modeli, resmi ders planı hazırlama sırası ve ideal süre dağılımı açısından nasıl değerlendirilir?",
             options: [
-              "Doğrudur; planlamaya önce eğlenceli etkinlikleri seçerek başlamak öğrenci motivasyonunu en üst düzeye çıkarır.",
+              "Doğrudur; öğrenci merkezli tasarımda önce ilgi çekici öğrenme yaşantıları seçilir, kazanımlar ve ölçme araçları etkinlik sürecine göre sonradan şekillendirilir.",
               "Yanlıştır; çünkü planlamaya önce kazanımlar ve ölçme kanıtlarıyla başlanmalı, 40 dakikanın yaklaşık %15-20'si (6-8 dk) girişe, %60-65'i (24-26 dk) geliştirmeye ve %15-20'si (6-8 dk) özet-ölçmeye ayrılmalıdır.",
-              "Kısmen doğrudur; günlük ders planlarında kazanım yazmak zorunlu değildir, yalnızca yıllık planlarda kazanım bulunur.",
-              "Yanlıştır; çünkü ADDIE ve Gagné modellerine göre 40 dakikalık bir dersin en az 30 dakikası sadece değerlendirme ve sınav uygulamasına ayrılmalıdır."
+              "Kısmen doğrudur; ders planlarında kazanım ve değerlendirme ölçütü yazmak zorunlu değildir, yalnızca yıllık program çerçevesinde yer alması yeterlidir.",
+              "Yanlıştır; çünkü ADDIE ve Gagné modellerine göre 40 dakikalık bir dersin en az yarısı ön bilgilerin yoklanmasına, kalan yarısı ise yalnızca sınav uygulamasına ayrılmalıdır."
             ],
             correctIndex: 1,
             analysis: `<ul>
@@ -816,13 +816,13 @@
         questions: [
           {
             label: "Bölüm Sonu Değerlendirme (1/3) • İlk Yılında Yıllık Plan Hazırlayan Öğretmen",
-            scenario: `Kadrosu yeni atanan Emre Öğretmen, Eylül ayında okula başlar. Okulda aynı dersi okutan iki tecrübeli öğretmen daha olmasına rağmen Emre, <em>"Herkesin tarzı farklıdır"</em> diyerek 36 haftalık Ünitelendirilmiş Yıllık Planını tek başına hazırlar ve ders yılının başlamasından 1 ay sonra imzalaması için okul müdürüne götürür.`,
+            scenario: `Kadrosu yeni atanan Emre Öğretmen, Eylül ayında okula başlar. Okulda aynı dersi okutan iki tecrübeli öğretmen daha olmasına rağmen Emre, <em>"Her öğretmenin kendi sınıf dinamiğine göre bağımsız ilerlemesi gerekir"</em> diyerek 36 haftalık Ünitelendirilmiş Yıllık Planını tek başına hazırlar ve ders yılının başlamasından 1 ay sonra imzalaması için okul müdürüne götürür.`,
             prompt: "MEB mevzuatına ve zümre iş birliği ilkesine göre okul müdürü bu durumda somut olarak ne yapmalıdır?",
             options: [
-              "Planı tek başına hazırladığı için onaylar ancak eksik kalmaması için diğer zümre öğretmenlerine de dağıtır.",
+              "Planı bireysel hazırladığı için onaylar ancak şubeler arası kopukluk olmaması için diğer zümre öğretmenlerinin de incelemesine sunar.",
               "Bireysel hazırlanan bu planı onaylamaz (reddeder); okuldaki tüm zümre öğretmenlerinin ortak bir plan hazırlamasını ister ve ders yılı başladıktan sonraki ilk 15 gün içinde onaylanması gerektiğini hatırlatır.",
-              "Ünitelendirilmiş Yıllık Plan zorunluluğu kaldırıldığı için planı imzalamadan iade eder ve yalnızca günlük ders planı getirmesini ister.",
-              "Makro düzeydeki yıllık planları bizzat okul müdürü hazırladığı için Emre’nin planını iptal edip kendi hazırladığı planı teslim eder."
+              "Ünitelendirilmiş Yıllık Planların zümre kararı olmadan da uygulanabileceğini belirterek onaylar ve dönem sonunda değerlendirilmesini ister.",
+              "Makro düzeydeki yıllık planları doğrudan okul yönetimi hazırladığı için Emre’nin planını iptal edip idarenin hazırladığı planı teslim eder."
             ],
             correctIndex: 1,
             analysis: `<ul>
@@ -857,10 +857,10 @@
             scenario: `Kış döneminde yoğun kar yağışı nedeniyle okullar 1 hafta tatil edilir ve Burak Öğretmen yıllık planındaki konuların gerisinde kalır. Müdür onayı ve zümre kararı almadan kendi başına yıllık plandaki Belirli Gün ve Haftalar (18 Mart Çanakkale Zaferi) ile Atatürkçülük konularını plandan tamamen siler; ayrıca sınıfındaki kaynaştırma öğrencisinin BEP (Bireyselleştirilmiş Eğitim Programı) uyarlamalarını plandan çıkararak konuları yetiştirmeye çalışır.`,
             prompt: "Burak Öğretmen’in bu uygulaması 2. bölümdeki planlama ilkelerine göre neden yanlıştır?",
             options: [
-              "Mücbir sebeplerde plan hiçbir koşulda değiştirilemez; öğretmen tatil günlerinde telafi dersi yapmak zorundadır.",
+              "Mücbir sebeplerde yıllık plan hiçbir koşulda değiştirilemez; öğretmen eksik kalan haftaları ders dışı etüt saatlerinde telafi etmek zorundadır.",
               "Atatürkçülük konuları, Belirli Gün ve Haftalar ile özel eğitim uyarlamaları (BEP) plandan çıkarılamaz; gecikme durumlarında zümre kararı ve okul müdürü onayıyla planda pedagojik revizyon (esneklik) yapılmalıdır.",
-              "Sadece BEP uyarlamalarını çıkarması doğru, Belirli Gün ve Haftaları silmesi yanlıştır.",
-              "Öğretmen yıllık planı istediği zaman okul müdürüne haber vermeden tek başına değiştirebilir."
+              "Sadece BEP uyarlamalarını çıkarması kaynaştırma ilkelerine aykırıdır; Belirli Gün ve Haftalar ise öğretmen inisiyatifiyle sonraki aya aktarılabilir.",
+              "Öğretmen yıllık plandaki esneklik ilkesine dayanarak müfredat yoğunluğunu azaltabilir ancak bunu yalnızca ders planı üzerinde göstermesi yeterlidir."
             ],
             correctIndex: 1,
             analysis: `<ul>
@@ -881,9 +881,9 @@
             prompt: "3. bölümdeki etkinlik seçim kriterleri dikkate alındığında, Can Öğretmen’in bu kazanım ve öğrenci düzeyi için seçmesi gereken en uygun öğretim yöntemi ve temel gerekçesi hangisidir?",
             options: [
               "Gösterip yaptırma; çünkü kazanım psikomotor uygulama gerektirmektedir, yeterli materyal vardır ve öğrencilerin yaş düzeyi somut deneyimle öğrenmeye uygundur.",
-              "Beyin fırtınası; çünkü elektrik devreleri yalnızca öğrencilerin hayal gücüyle fikir üreterek öğrenebileceği teorik bir konudur.",
-              "Drama ve rol oynama; çünkü kablo ve ampul kullanmak zaman kaybıdır, yalnızca canlandırma yapmak kazanımı karşılar.",
-              "Soru-cevap; çünkü ilkokul düzeyinde öğrencilere materyal vermek dikkat dağıtır, sadece sözel sorular sormak yeterlidir."
+              "Beyin fırtınası; çünkü öğrencilerin devre elemanlarının işlevlerini ön bilgilerine dayanarak özgürce tartışması kalıcı öğrenmeyi sağlar.",
+              "Drama ve rol oynama; çünkü elektrik akımının devredeki hareketini bedensel olarak canlandırmak soyut kavramları somutlaştırır.",
+              "Soru-cevap; çünkü ilkokul düzeyinde güvenlik riskini önlemek için materyalleri yalnızca öğretmenin kullanıp öğrencilere yönlendirici sorular sorması gerekir."
             ],
             correctIndex: 0,
             analysis: `<ul>
@@ -929,10 +929,10 @@
               </ul>`,
             prompt: "4. bölümdeki 'derse girmeden giderilmesi gereken planlama hataları' listesine göre, Arda’nın planında hangi hatalar bir arada yapılmıştır?",
             options: [
-              "Sadece tahta düzenini planlamama ve materyal sayısını eksik hesaplama hataları yapılmıştır.",
+              "Kazanımı fazla dar kapsamlı yazma, anlatım süresini kısa tutma ve tüm sınıfı aynı anda bireysel yazılı çalışmaya yönlendirme hataları yapılmıştır.",
               "Belirsiz kazanım yazma ('anlar' fiili), süreyi iyimser hesaplama (tampon ve geçiş payı bırakmama), ön bilgiyi varsayma ve katılımı yalnızca gönüllülere bırakma hataları yapılmıştır.",
-              "Kazanım çok somut yazılmıştır ancak etkinlik süresinin kısa tutulması ve tüm sınıfa bireysel düşünme süresi verilmesi akışı yavaşlatmıştır.",
-              "Ön bilgiyi varsayması ve sadece gönüllülere söz vermesi doğrudur; yalnızca anlatım süresini 18 dakikaya çıkarması gerekir."
+              "Soru-cevap tekniğini geliştirme yerine kapanışa alma ve öğrencilere ön hazırlık ödevi vermeden tartışma başlatma hataları yapılmıştır.",
+              "Ön bilgi yoklamasını atlaması ve gönüllülere söz vermesi zaman yönetimi açısından doğrudur; yalnızca kazanım ifadesine bilişsel düzey eklemesi gerekir."
             ],
             correctIndex: 1,
             analysis: `<ul>
@@ -947,10 +947,10 @@
             scenario: `20 dakikalık bir uygulama dersi yürüten Deniz Öğretmen, konuyu anlattıktan sonra sınıfa yalnızca <em>"Herkes anladı mı?"</em> diye sorar; kimse ses çıkarmayınca konunun anlaşıldığını varsayar. Ancak sınıf içi uygulamaya geçildiğinde öğrencilerin çoğunun aynı hatayı yaptığını fark eder ve konuyu yeniden anlatınca dersin bitmesine sadece <strong>3 dakika</strong> kalır. Elinde hem <strong>ek bir yedek örnek</strong> hem de her öğrencinin tek başına karar ve gerekçe yazacağı <strong>ders sonu bireysel ölçme sorusu (çıkış bileti)</strong> vardır.`,
             prompt: "4. bölümdeki sınıf içi müdahale ve ders planı kontrol kurallarına göre, Deniz Öğretmen’in kalan 3 dakikada yapması gereken en doğru hamle hangisidir?",
             options: [
-              "Ders sonu ölçme sorusunu iptal edip kalan 3 dakikada hızla ek yedek örneği kendisi çözerek dersi bitirmelidir.",
-              "'Anlaşıldı mı?' sorusunu tekrar sormalı ve ses çıkmazsa kalan süreyi boş bırakarak dersi erken bitirmelidir.",
+              "Ders sonu ölçme sorusunu iptal edip kalan 3 dakikada hızla ek yedek örneği kendisi çözerek kavram yanılgısını gidermelidir.",
+              "Sınıfa tekrar sözlü kontrol sorusu yöneltmeli ve yeni bir hata belirtilmezse kalan süreyi genel özetle tamamlayıp dersi bitirmelidir.",
               "Ek yedek örneği planından çıkarmalı; kalan süreyi her öğrencinin tek başına bir karar ve gerekçe yazacağı ders sonu bireysel ölçme sorusuna (çıkış biletine) ayırarak değerlendirmeyi korumalıdır.",
-              "Ders sonu ölçme sorusunu ödev olarak vermeli ve kalan 3 dakikada bir sonraki haftanın yeni konusuna giriş yapmalıdır."
+              "Ders sonu ölçme sorusunu ev ödevi olarak vermeli ve kalan 3 dakikada bir sonraki dersin ön bilgilerini tanıtarak bağlantıyı kurmalıdır."
             ],
             correctIndex: 2,
             analysis: `<ul>
