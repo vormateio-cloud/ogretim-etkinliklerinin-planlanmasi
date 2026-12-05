@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Öğretim İlkelerinin Planlanması: Uygulamalı Senaryolar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --navy-dark: #0f172a;
+      --indigo-main: #1e1b4b;
+      --vibrant-orange: #ea580c;
+      --vibrant-orange-hover: #c2410c;
+      --orange-soft: #fff7ed;
+      --electric-blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --text-main: #090d16;
+      --text-secondary: #334155;
+      --border-strong: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.1);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --font-scale: 1;
+    }
+
+    body.large-text {
+      --font-scale: 1.16;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-size: calc(17px * var(--font-scale));
+    }
+
+    /* Üst Navigasyon Çubuğu */
+    header.navbar {
+      background: var(--navy-dark);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.55rem 1.05rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: #f97316;
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: #f97316;
+      border-color: #f97316;
+      color: #ffffff;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .tool-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tool-btn:hover {
+      background: #f97316;
+      border-color: #f97316;
+    }
+
+    /* Ana Konteyner */
+    main {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.25rem 1.5rem 4rem;
+    }
+
+    /* Hero / Ana Sayfa Girişi */
+    .hero {
+      background: linear-gradient(125deg, #0f172a 0%, #1e1b4b 55%, #ea580c 145%);
+      border-radius: var(--radius-lg);
+      padding: 3.25rem 3rem;
+      color: #ffffff;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+      border-left: 8px solid #f97316;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #f97316;
+      color: #ffffff;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+    }
+
+    .hero h2 {
+      font-size: calc(2.5rem * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+      line-height: 1.18;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: calc(1.18rem * var(--font-scale));
+      color: #e2e8f0;
+      max-width: 820px;
+      font-weight: 500;
+    }
+
+    /* Bölüm Kartları Grid */
+    .section-title {
+      font-size: calc(1.35rem * var(--font-scale));
+      font-weight: 800;
+      margin-bottom: 1.35rem;
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 26px;
+      background: #f97316;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+      transition: all 0.22s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .module-card:hover {
+      transform: translateY(-6px);
+      border-color: #f97316;
+      box-shadow: 0 20px 40px rgba(234, 88, 12, 0.16);
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+    }
+
+    .module-num {
+      background: var(--navy-dark);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.45rem 1rem;
+      border-radius: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .module-count {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--vibrant-orange);
+      background: var(--orange-soft);
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+    }
+
+    .module-card h3 {
+      font-size: calc(1.32rem * var(--font-scale));
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .module-card p {
+      font-size: calc(1rem * var(--font-scale));
+      color: var(--text-secondary);
+      margin-bottom: 1.6rem;
+      font-weight: 500;
+    }
+
+    .module-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.1rem;
+      border-top: 2px solid #f1f5f9;
+      font-weight: 800;
+      font-size: calc(1rem * var(--font-scale));
+      color: var(--vibrant-orange);
+    }
+
+    .module-card:hover .module-footer span.arrow {
+      transform: translateX(6px);
+    }
+
+    .arrow {
+      transition: transform 0.2s ease;
+      font-size: 1.25rem;
+    }
+
+    /* Soru Ekranı Görünümü */
+    .quiz-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .quiz-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-header-bar {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.75rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      background: #f97316;
+      border-color: #f97316;
+    }
+
+    .quiz-module-info {
+      text-align: center;
+    }
+
+    .quiz-module-info span {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      color: #fb923c;
+      display: block;
+    }
+
+    .quiz-module-info h2 {
+      font-size: calc(1.3rem * var(--font-scale));
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .step-pills {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .step-pill {
+      padding: 0.55rem 1.1rem;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: #e2e8f0;
+      transition: all 0.2s;
+    }
+
+    .step-pill.active {
+      background: #f97316;
+      color: #ffffff;
+      border-color: #f97316;
+    }
+
+    .step-pill.done {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #16a34a;
+    }
+
+    /* Soru Kartı - Amfi İçin Maksimum Netlik */
+    .question-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .scenario-box {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-left: 8px solid #f59e0b;
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .scenario-label {
+      font-size: calc(0.92rem * var(--font-scale));
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #b45309;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .scenario-text {
+      font-size: calc(1.16rem * var(--font-scale));
+      color: #090d16;
+      line-height: 1.68;
+      font-weight: 500;
+    }
+
+    .scenario-text ul {
+      margin-top: 0.7rem;
+      padding-left: 1.4rem;
+    }
+
+    .scenario-text li {
+      margin-bottom: 0.45rem;
+    }
+
+    .question-prompt {
+      font-size: calc(1.36rem * var(--font-scale));
+      font-weight: 800;
+      color: #090d16;
+      margin-bottom: 1.65rem;
+      line-height: 1.45;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    /* Şıklar */
+    .options-list {
+      display: grid;
+      gap: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.15rem;
+      padding: 1.25rem 1.5rem;
+      border: 2.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      font-family: inherit;
+      font-size: calc(1.14rem * var(--font-scale));
+      font-weight: 600;
+      color: #090d16;
+      line-height: 1.55;
+    }
+
+    .option-item:hover:not(.locked) {
+      border-color: #f97316;
+      background: #fff7ed;
+      transform: translateX(5px);
+    }
+
+    .option-item.locked {
+      cursor: default;
+    }
+
+    .option-badge {
+      min-width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--navy-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: calc(1.1rem * var(--font-scale));
+      color: #ffffff;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .option-item.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+    }
+
+    .option-item.correct .option-badge {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .option-item.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      opacity: 0.9;
+    }
+
+    .option-item.wrong .option-badge {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    /* Açıklama / Analiz Kutusu */
+    .analysis-box {
+      display: none;
+      background: #ecfdf5;
+      border: 2px solid #6ee7b7;
+      border-left: 8px solid #16a34a;
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 2rem;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .analysis-box.visible {
+      display: block;
+    }
+
+    .analysis-title {
+      font-size: calc(1.22rem * var(--font-scale));
+      font-weight: 800;
+      color: #14532d;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .analysis-box ul {
+      padding-left: 1.35rem;
+      color: #064e3b;
+      font-size: calc(1.1rem * var(--font-scale));
+      font-weight: 500;
+    }
+
+    .analysis-box li {
+      margin-bottom: 0.55rem;
+    }
+
+    /* Alt Kontrol Butonları */
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-top: 1.4rem;
+      border-top: 2px solid #f1f5f9;
+    }
+
+    .btn-primary {
+      background: #ea580c;
+      color: #ffffff;
+      border: none;
+      padding: 1rem 1.9rem;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: calc(1.08rem * var(--font-scale));
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #c2410c;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border: none;
+      padding: 1rem 1.6rem;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: calc(1.02rem * var(--font-scale));
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #334155;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 0.85rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-top: 1px solid var(--border-strong);
+      background: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 2rem 1.5rem; }
+      .hero h2 { font-size: 1.75rem; }
+      .question-card { padding: 1.4rem; }
+      header.navbar { padding: 0.8rem 1rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Üst Menü -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a class="brand" onclick="goHome()">
+        <div class="brand-icon">Öİ</div>
+        <div class="brand-text">
+          <h1>Öğretim İlkelerinin Planlanması</h1>
+          <span>Uygulamalı Senaryolar • Sınıf İçi Etkinlik</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="topNavLinks">
+        <button class="nav-btn active" data-nav="home" onclick="goHome()">Ana Sayfa</button>
+        <button class="nav-btn" data-nav="0" onclick="openModule(0)">1. Bölüm</button>
+        <button class="nav-btn" data-nav="1" onclick="openModule(1)">2. Bölüm</button>
+        <button class="nav-btn" data-nav="2" onclick="openModule(2)">3. Bölüm</button>
+        <button class="nav-btn" data-nav="3" onclick="openModule(3)">4. Bölüm</button>
+      </nav>
+
+      <div class="toolbar-actions">
+        <button class="tool-btn" onclick="toggleFontSize()" title="Amfi İçin Yazı Boyutunu Büyüt/Küçült">
+          A+ Yazı Boyutu
+        </button>
+        <button class="tool-btn" onclick="toggleFullscreen()" title="Tam Ekran Modu">
+          ⛶ Tam Ekran
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ANA SAYFA GÖRÜNÜMÜ -->
+    <div id="homeView">
+      <section class="hero">
+        <span class="hero-badge">Pedagojik Formasyon • Etkileşimli Atölye</span>
+        <h2>Öğretim İlkelerinin Planlanması: Uygulamalı Senaryolar</h2>
+        <p>Her bölüm sunumunun ardından gerçek sınıf içi vaka senaryolarını birlikte değerlendiriyoruz. Başlamak için sunumu tamamlanan bölümü seçin.</p>
+      </section>
+
+      <div class="section-title">
+        <span>Sunum Bölümleri ve Değerlendirme Senaryoları</span>
+      </div>
+
+      <div class="modules-grid" id="modulesGrid">
+        <!-- Kartlar JS ile oluşturulur -->
+      </div>
+    </div>
+
+    <!-- SORU / MODÜL GÖRÜNÜMÜ -->
+    <div id="quizView" class="quiz-view">
+      <div class="quiz-header-bar">
+        <button class="back-btn" onclick="goHome()">← Bölümlere Dön</button>
+        <div class="quiz-module-info">
+          <span id="quizModuleBadge">1. BÖLÜM</span>
+          <h2 id="quizModuleTitle">Planlamanın Temelleri ve Önemi</h2>
+        </div>
+        <div class="step-pills" id="stepPills"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="scenario-box">
+          <span class="scenario-label" id="scenarioLabel">Uygulamalı Sınıf Senaryosu</span>
+          <div class="scenario-text" id="scenarioText"></div>
+        </div>
+
+        <div class="question-prompt" id="questionPrompt"></div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="analysis-box" id="analysisBox">
+          <div class="analysis-title" id="analysisTitle">✓ Doğru Cevap ve Pedagojik Analiz</div>
+          <div id="analysisContent"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn-primary" id="revealBtn" onclick="revealAnswer()">Cevabı ve Analizi Göster</button>
+
+          <div class="nav-group">
+            <button class="btn-secondary" id="prevBtn" onclick="prevQuestion()">← Önceki Soru</button>
+            <button class="btn-secondary" id="nextBtn" onclick="nextQuestion()">Sonraki Soru →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Öğretim İlkelerinin Planlanması • Uygulamalı Senaryolar
+  </footer>
+
+  <script>
+    const modulesData = [
+      {
+        badge: "1. BÖLÜM",
+        title: "Planlamanın Temelleri ve Önemi",
+        description: "Planlamanın temel bileşenleri, plansızlığın riskleri, paydaşlara yararları ve öğretim tasarımı modelleri.",
+        questions: [
+          {
+            label: "Bölüm Sonu Değerlendirme (1/3) • Stajyer Öğretmenin İlk Sınavı",
+            scenario: `Formasyon stajında ilk kez 40 dakikalık derse girecek olan Zeynep, geceden özenle bir plan hazırlar:
+              <ul>
+                <li>Öğrencilerin ilgisini çekmek için dersin ilk 10 dakikasında konuyla ilgisi olmayan ama çok komik bir video izletmeye karar verir.</li>
+                <li>Asıl konuyu çok hızlı anlatıp, son 25 dakikayı okulun bilgisayar laboratuvarında yapay zekâ uygulamaları yaptırmaya ayırır.</li>
+                <li>Sabah okula gittiğinde laboratuvardaki bilgisayarların çoğunun bozuk olduğunu öğrenir; alternatif bir planı olmadığı için dersi doğaçlama anlatmak zorunda kalır ve ders bittiğinde konunun yarısı bitmemiştir.</li>
+              </ul>`,
+            prompt: "1. bölümde ele alınan etkili planlama ve öğretim tasarımı ölçütlerine göre Zeynep’in bu planındaki temel eksiklikler nelerdir?",
+            options: [
+              "Sadece öğrenci isimlerini önceden ezberlememesi ve tahta kalemi getirmemesi",
+              "Kazanımlardan sapma ve zaman kaybına yol açan etkinlik seçmesi, okulun donanım olanaklarını kontrol etmemesi ve beklenmedik durumlara karşı esnek bir alternatif planlamaması",
+              "Dersin ilk dakikalarında dikkat çekmeye çalışması ve bilgisayar laboratuvarını kullanmak istemesi",
+              "Planı yazılı olarak hazırlaması ve süreyi bölümlere ayırmaya çalışması"
+            ],
+            correctIndex: 1,
+            analysis: `<ul>
+              <li><strong>Kazanımlardan Sapma ve Zaman Kaybı:</strong> İlk 10 dakikada izletilen konuyla ilgisiz video zaman kaybına yol açmış ve öğrenme hedefinden uzaklaştırmıştır.</li>
+              <li><strong>Bağlam ve Altyapı Kontrolü:</strong> Planlama öncesinde okulun araç-gereç ve laboratuvar şartları kontrol edilmeden etkinlik yazıldığı için plan uygulanabilirliğini yitirmiştir.</li>
+              <li><strong>Esneklik ve Kontrollü Doğaçlama:</strong> Plan doğaçlamayı tamamen yok etmez ancak onu amaçlı ve kontrollü kılar; alternatif bir B planı olmadığı için kriz anında zaman yönetimi bozulmuştur.</li>
+            </ul>`
+          },
+          {
+            label: "Bölüm Sonu Değerlendirme (2/3) • Plansız Dersin Zincirleme Etkisi",
+            scenario: `Mert, dersten önce hiçbir yazılı hazırlık yapmadan sınıfa girer. Öğrencilerin ön bilgilerini yoklamadan ve dersin hedeflerini paylaşmadan doğrudan konunun en karmaşık formüllerini tahtaya yazmaya başlar. Ders boyunca 38 dakika aralıksız düz anlatım yapar; öğrenciler neyle karşılaşacaklarını bilmedikleri için dersten kopar. Mert ise <em>"Şimdi hangi örneği versem?"</em> diye düşünmekten öğrencilerin anlamadığını fark etmez ve ölçme yapamadan ders biter.`,
+            prompt: "1. bölümdeki plansızlığın riskleri ve paydaşlara sağladığı yararlar tablosuna göre, Mert’in plansızlığı sınıfta hangi sonuçlara yol açmıştır?",
+            options: [
+              "Öğrencilerde bilişsel aşırı yük ve belirsizlik oluşmuş; yöntem tekdüzeliği nedeniyle aktif katılım sağlanamamış; öğretmen ise öğretim netliğini ve zaman yönetimini kaybetmiştir.",
+              "Ön bilgileri atlayarak doğrudan zor konuya girmesi öğrencilerin öz-düzenleme becerisini ve motivasyonunu artırmıştır.",
+              "Plansız doğaçlama yapması kurum açısından zaman ve kaynak ekonomisi sağlamıştır.",
+              "Sadece öğrencilerin derse geç kalmasına yol açmış, öğretmenin sınıf yönetimi ve ölçme sürecini etkilememiştir."
+            ],
+            correctIndex: 0,
+            analysis: `<ul>
+              <li><strong>Öğrenci Açısından (Bilişsel Netlik vs. Aşırı Yük):</strong> Hedefler açık biçimde yapılandırılmadığı ve ön bilgilerle bağ kurulmadığı için öğrencilerde belirsizlik ve bilişsel aşırı yük oluşmuştur.</li>
+              <li><strong>Öğretmen Açısından (Öğretim Netliği):</strong> Plansız öğretmen ders anında ne yapacağını düşünmekten telaşlı bir tempoya girmiş, öğretim netliğini ve öğrencileri izleme fırsatını kaybetmiştir.</li>
+              <li><strong>Pedagojik Karşılıklılık:</strong> Hazırlıklı öğretmen sınıfta güven oluştururken, hazırlıksız giriş hem yöntem tekdüzeliğine hem de ölçme-değerlendirmenin atlanmasına neden olmuştur.</li>
+            </ul>`
+          },
+          {
+            label: "Bölüm Sonu Değerlendirme (3/3) • Yeni Atanan Öğretmenin Planlama Sırası",
+            scenario: `Ataması yeni yapılan Selin Öğretmen, ilk kez hazırlayacağı 40 dakikalık Günlük Ders Planı için masaya oturur. Önce internette gördüğü çok eğlenceli bir grup oyununu plana yazar, ardından bu oyuna uygun bir konu başlığı uydurur ve en son <em>"vakit kalırsa"</em> diye düşünerek 40 dakikanın 35 dakikasını bu oyuna ayırıp ölçme-değerlendirme bölümünü boş bırakır.`,
+            prompt: "Selin Öğretmen’in bu yaklaşımı Geriye Doğru Tasarım modeli, resmi ders planı hazırlama sırası ve ideal süre dağılımı açısından nasıl değerlendirilir?",
+            options: [
+              "Doğrudur; planlamaya önce eğlenceli etkinlikleri seçerek başlamak öğrenci motivasyonunu en üst düzeye çıkarır.",
+              "Yanlıştır; çünkü planlamaya önce kazanımlar ve ölçme kanıtlarıyla başlanmalı, 40 dakikanın yaklaşık %15-20'si (6-8 dk) girişe, %60-65'i (24-26 dk) geliştirmeye ve %15-20'si (6-8 dk) özet-ölçmeye ayrılmalıdır.",
+              "Kısmen doğrudur; günlük ders planlarında kazanım yazmak zorunlu değildir, yalnızca yıllık planlarda kazanım bulunur.",
+              "Yanlıştır; çünkü ADDIE ve Gagné modellerine göre 40 dakikalık bir dersin en az 30 dakikası sadece değerlendirme ve sınav uygulamasına ayrılmalıdır."
+            ],
+            correctIndex: 1,
+            analysis: `<ul>
+              <li><strong>Doğru Planlama Sırası (Geriye Doğru Tasarım / Resmi Format):</strong> Tasarım sürecine etkinliklerden değil, önce kazanımların saptanmasından ve değerlendirme kanıtlarının belirlenmesinden başlanır (Kimlik/Süre → Öğrenme Tasarımı → Ölçme ve İlişkiler → Yansıtma).</li>
+              <li><strong>İdeal Süre Dağılımı:</strong> 40 dakikalık bir derste yaklaşık %15-20 (6-8 dk) giriş ve güdüleme, %60-65 (24-26 dk) geliştirme ve uygulama, %15-20 (6-8 dk) ise özetleme ve ölçme için dengeli biçimde ayrılmalıdır.</li>
+            </ul>`
+          }
+        ]
+      },
+      {
+        badge: "2. BÖLÜM",
+        title: "Plan Türleri ve Hiyerarşik Yapı",
+        description: "Planlama hiyerarşisi, üç plan türünün karşılaştırılması, zümre iş birliği, okul gerçekliği ve pedagojik esneklik.",
+        questions: [
+          {
+            label: "Bölüm Sonu Değerlendirme (1/3) • İlk Yılında Yıllık Plan Hazırlayan Öğretmen",
+            scenario: `Kadrosu yeni atanan Emre Öğretmen, Eylül ayında okula başlar. Okulda aynı dersi okutan iki tecrübeli öğretmen daha olmasına rağmen Emre, <em>"Herkesin tarzı farklıdır"</em> diyerek 36 haftalık Ünitelendirilmiş Yıllık Planını tek başına hazırlar ve ders yılının başlamasından 1 ay sonra imzalaması için okul müdürüne götürür.`,
+            prompt: "MEB mevzuatına ve zümre iş birliği ilkesine göre okul müdürü bu durumda somut olarak ne yapmalıdır?",
+            options: [
+              "Planı tek başına hazırladığı için onaylar ancak eksik kalmaması için diğer zümre öğretmenlerine de dağıtır.",
+              "Bireysel hazırlanan bu planı onaylamaz (reddeder); okuldaki tüm zümre öğretmenlerinin ortak bir plan hazırlamasını ister ve ders yılı başladıktan sonraki ilk 15 gün içinde onaylanması gerektiğini hatırlatır.",
+              "Ünitelendirilmiş Yıllık Plan zorunluluğu kaldırıldığı için planı imzalamadan iade eder ve yalnızca günlük ders planı getirmesini ister.",
+              "Makro düzeydeki yıllık planları bizzat okul müdürü hazırladığı için Emre’nin planını iptal edip kendi hazırladığı planı teslim eder."
+            ],
+            correctIndex: 1,
+            analysis: `<ul>
+              <li><strong>Müdürün Somut Adımı:</strong> Bireysel hazırlanan planı reddetmeli ve aynı dersi okutan öğretmenlerin Zümre Öğretmenler Kurulu olarak ortak bir yıllık plan hazırlamasını sağlamalıdır.</li>
+              <li><strong>Zümre İş Birliği ve Yasal Süre:</strong> Ünitelendirilmiş Yıllık Plan makro düzeyde (36 haftalık) bir çerçeve plandır; şubeler arası başarı farklarını azaltmak ve fırsat adaletini sağlamak için zümre kararıyla hazırlanır ve ders yılı başladıktan sonraki ilk 15 gün içinde müdür onayına sunulur.</li>
+            </ul>`
+          },
+          {
+            label: "Bölüm Sonu Değerlendirme (2/3) • Plan Türleri ve Esneklik Düzeyi",
+            scenario: `Bir eğitim seminerinde üç farklı öğretmen kendi hazırladıkları planları şöyle anlatmaktadır:
+              <ul>
+                <li><strong>1. Öğretmen:</strong> <em>"Benim planım makro düzeydedir, 36 haftalık resmi takvime ve MEB çerçevesine sıkı sıkıya bağlı olduğu için esneklik düzeyi düşüktür."</em></li>
+                <li><strong>2. Öğretmen:</strong> <em>"Benim planım orta (mezo) düzeydedir; 2–6 haftalık konu kümelerini kapsar ve sınıfın öğrenme hızına göre orta düzeyde esnetilebilir."</em></li>
+                <li><strong>3. Öğretmen:</strong> <em>"Benim planım mikro düzeydedir; 40–80 dakikalık sınıf içi oturumu yönetir ve öğrencinin anlık ihtiyacına göre yüksek esnekliğe sahiptir."</em></li>
+              </ul>`,
+            prompt: "2. bölümdeki 'Üç Plan Türünün Karşılaştırılması' tablosuna göre bu üç öğretmenin bahsettiği plan türleri sırasıyla hangileridir?",
+            options: [
+              "1: Ders Planı — 2: Yıllık Plan — 3: Ünite / Tema Planı",
+              "1: Yıllık Plan — 2: Ünite / Tema Planı — 3: Ders Planı",
+              "1: Ünite / Tema Planı — 2: Ders Planı — 3: Öğretim Programı",
+              "1: Yıllık Plan — 2: Ders Planı — 3: Ünite / Tema Planı"
+            ],
+            correctIndex: 1,
+            analysis: `<ul>
+              <li><strong>1. Öğretmen (Yıllık Plan):</strong> Makro düzeydedir, 1 öğretim yılını (36 hafta) kapsar, Zümre Öğretmenler Kurulu tarafından hazırlanır ve resmi takvime bağlı olduğu için esneklik düzeyi düşüktür.</li>
+              <li><strong>2. Öğretmen (Ünite / Tema Planı):</strong> Orta (mezo) düzeydedir, birkaç haftayı (2–6 hafta) kapsar ve kavramsal bütünlük ile süreç izlemeye odaklanır.</li>
+              <li><strong>3. Öğretmen (Ders Planı):</strong> Mikro düzeydedir, 40–80 dakikalık (1–2 ders saati) oturumu kapsar ve sınıfın anlık ihtiyacına göre yüksek esneklik düzeyine sahiptir.</li>
+            </ul>`
+          },
+          {
+            label: "Bölüm Sonu Değerlendirme (3/3) • Kar Tatili ve Müfredat Sıkışması",
+            scenario: `Kış döneminde yoğun kar yağışı nedeniyle okullar 1 hafta tatil edilir ve Burak Öğretmen yıllık planındaki konuların gerisinde kalır. Müdür onayı ve zümre kararı almadan kendi başına yıllık plandaki Belirli Gün ve Haftalar (18 Mart Çanakkale Zaferi) ile Atatürkçülük konularını plandan tamamen siler; ayrıca sınıfındaki kaynaştırma öğrencisinin BEP (Bireyselleştirilmiş Eğitim Programı) uyarlamalarını plandan çıkararak konuları yetiştirmeye çalışır.`,
+            prompt: "Burak Öğretmen’in bu uygulaması 2. bölümdeki planlama ilkelerine göre neden yanlıştır?",
+            options: [
+              "Mücbir sebeplerde plan hiçbir koşulda değiştirilemez; öğretmen tatil günlerinde telafi dersi yapmak zorundadır.",
+              "Atatürkçülük konuları, Belirli Gün ve Haftalar ile özel eğitim uyarlamaları (BEP) plandan çıkarılamaz; gecikme durumlarında zümre kararı ve okul müdürü onayıyla planda pedagojik revizyon (esneklik) yapılmalıdır.",
+              "Sadece BEP uyarlamalarını çıkarması doğru, Belirli Gün ve Haftaları silmesi yanlıştır.",
+              "Öğretmen yıllık planı istediği zaman okul müdürüne haber vermeden tek başına değiştirebilir."
+            ],
+            correctIndex: 1,
+            analysis: `<ul>
+              <li><strong>Zorunlu İçerik ve Kapsayıcılık:</strong> Milli ve evrensel değerler, akademik takvimdeki Belirli Gün ve Haftalar ile öğrencilerin özel eğitim gereksinimleri (BEP uyarlamaları) planın ayrılmaz parçalarıdır; keyfi olarak çıkarılamaz.</li>
+              <li><strong>Pedagojik Esneklik:</strong> Beklenmedik koşullarda ve doğal aksamalarda plan katı bir dogma değildir; zümre kararı ve okul müdürü onayıyla dinamik biçimde gözden geçirilerek revizyon yapılmalıdır.</li>
+            </ul>`
+          }
+        ]
+      },
+      {
+        badge: "3. BÖLÜM",
+        title: "Öğretim Etkinliklerinin Seçimi ve Tasarlanması",
+        description: "Etkinlik seçim kriterleri, öğretim yöntem-teknikleri ve dersin 4 aşamalı uygulama akışı.",
+        questions: [
+          {
+            label: "Bölüm Sonu Değerlendirme (1/2) • Yöntem Seçimi ve Kısıtlar",
+            scenario: `İlkokul 3. sınıf Fen Bilimleri dersinde <strong>"Devre elemanlarını tanır ve basit bir elektrik devresi kurar"</strong> kazanımını işleyecek olan Can Öğretmen, materyal dolabında her öğrenciye yetecek kadar pil, kablo ve ampul olduğunu görür. Öğrencilerin yaş grubuna uygun olarak bu beceriyi güvenli ve kalıcı biçimde kazanmalarını istemektedir.`,
+            prompt: "3. bölümdeki etkinlik seçim kriterleri dikkate alındığında, Can Öğretmen’in bu kazanım ve öğrenci düzeyi için seçmesi gereken en uygun öğretim yöntemi ve temel gerekçesi hangisidir?",
+            options: [
+              "Gösterip yaptırma; çünkü kazanım psikomotor uygulama gerektirmektedir, yeterli materyal vardır ve öğrencilerin yaş düzeyi somut deneyimle öğrenmeye uygundur.",
+              "Beyin fırtınası; çünkü elektrik devreleri yalnızca öğrencilerin hayal gücüyle fikir üreterek öğrenebileceği teorik bir konudur.",
+              "Drama ve rol oynama; çünkü kablo ve ampul kullanmak zaman kaybıdır, yalnızca canlandırma yapmak kazanımı karşılar.",
+              "Soru-cevap; çünkü ilkokul düzeyinde öğrencilere materyal vermek dikkat dağıtır, sadece sözel sorular sormak yeterlidir."
+            ],
+            correctIndex: 0,
+            analysis: `<ul>
+              <li><strong>Kazanım ve Öğrenci Düzeyi:</strong> Hedef somut bir devre kurma becerisidir ve ilkokul 3. sınıf öğrencileri somut işlemler dönemindedir.</li>
+              <li><strong>Materyal ve Süre:</strong> Sınıf mevcuduna yetecek erişilebilir materyal bulunduğundan, öğretmenin önce aşamaları modelleyip ardından öğrencilere uygulattığı <strong>gösterip yaptırma</strong> yöntemi kazanıma en doğrudan hizmet eden yöntemdir.</li>
+            </ul>`
+          },
+          {
+            label: "Bölüm Sonu Değerlendirme (2/2) • Ders Akışındaki Eksik Halka",
+            scenario: `"Su Tasarrufu" konusunda 40 dakikalık bir ders işleyen Elif Öğretmen şu akışı uygular:
+              <ul>
+                <li>Derse susuzlukla ilgili çarpıcı bir haber görseli göstererek ve öğrencilerin evdeki su kullanımlarını sorarak başlar.</li>
+                <li>Konuyu kısaca anlatıp öğrencilere günlük hayattan tasarruf örnekleri verir, ardından problem çözme etkinliği yaptırır.</li>
+                <li>Dersin bitmesine yakın öğrencilere 5 soruluk kısa bir değerlendirme testi dağıtır ve testleri toplayıp dersi bitirir; ancak ders boyunca işlenen ana fikirleri hiç özetlemez ve öğrencilerin öğrendiklerini pekiştirmez.</li>
+              </ul>`,
+            prompt: "Elif Öğretmen’in bu ders akışında 4 aşamalı ders etkinlik akışının hangi basamağı doğrudan atlanmıştır?",
+            options: [
+              "Giriş basamağı (dikkat çekme ve ön bilgileri hatırlatma yapılmamıştır).",
+              "Gelişme basamağı (konu anlatımı, örneklendirme ve uygulama yer almamıştır).",
+              "Sonuç basamağı (konuyu özetleme ve öğrenilenleri pekiştirme adımı atlanmıştır).",
+              "Değerlendirme basamağı (öğrenmeyi ölçecek kısa test veya soru uygulanmamıştır)."
+            ],
+            correctIndex: 2,
+            analysis: `<ul>
+              <li><strong>Giriş (Yapıldı):</strong> Haber görseliyle dikkat çekildi ve evdeki su kullanımı sorularak ön bilgiler hatırlandı.</li>
+              <li><strong>Gelişme (Yapıldı):</strong> Konu anlatıldı, örnekler verildi ve problem çözme uygulaması yapıldı.</li>
+              <li><strong>Sonuç (Atlandı):</strong> Değerlendirme testine geçmeden önce ana fikirlerin toparlandığı <strong>özetleme ve pekiştirme</strong> basamağı atlandığı için dağınık bilgiler kavramsal bir bütüne dönüştürülememiştir.</li>
+            </ul>`
+          }
+        ]
+      },
+      {
+        badge: "4. BÖLÜM",
+        title: "Planlamada Sık Yapılan Hatalar ve Örnek Uygulama",
+        description: "Derse girmeden önceki planlama hataları, sınıf içi aksaklıklara müdahale ve kapanış ölçmesi.",
+        questions: [
+          {
+            label: "Bölüm Sonu Değerlendirme (1/2) • Kâğıt Üzerinde Kusursuz Görünen Plan",
+            scenario: `İlk kez 20 dakikalık bir örnek ders planı hazırlayan Arda, planına şu notları yazar:
+              <ul>
+                <li><strong>Kazanım:</strong> <em>"Öğrenci temel kavramları tam olarak anlar."</em></li>
+                <li><strong>Süre ve Akış:</strong> Öğrencilerin konuyu zaten bildiğini varsayarak ön bilgi sorusu sormadan 10 dakika anlatım yapar; kalan 10 dakikanın tamamını ise hiç tampon süre ve geçiş payı bırakmadan soru-cevap etkinliğine ayırır ve yalnızca parmak kaldıran 2 gönüllü öğrenciye söz verir.</li>
+              </ul>`,
+            prompt: "4. bölümdeki 'derse girmeden giderilmesi gereken planlama hataları' listesine göre, Arda’nın planında hangi hatalar bir arada yapılmıştır?",
+            options: [
+              "Sadece tahta düzenini planlamama ve materyal sayısını eksik hesaplama hataları yapılmıştır.",
+              "Belirsiz kazanım yazma ('anlar' fiili), süreyi iyimser hesaplama (tampon ve geçiş payı bırakmama), ön bilgiyi varsayma ve katılımı yalnızca gönüllülere bırakma hataları yapılmıştır.",
+              "Kazanım çok somut yazılmıştır ancak etkinlik süresinin kısa tutulması ve tüm sınıfa bireysel düşünme süresi verilmesi akışı yavaşlatmıştır.",
+              "Ön bilgiyi varsayması ve sadece gönüllülere söz vermesi doğrudur; yalnızca anlatım süresini 18 dakikaya çıkarması gerekir."
+            ],
+            correctIndex: 1,
+            analysis: `<ul>
+              <li><strong>Belirsiz Kazanım:</strong> <em>"Anlar"</em> ölçülebilir değildir; yerine <em>"sınıflandırır ve bir ölçütle gerekçelendirir"</em> gibi gözlenebilir fiiller yazılmalıdır.</li>
+              <li><strong>İyimser Süre Hesabı:</strong> Yönerge, geçiş ve toparlama için pay bırakılmamış, tampon süre eklenmemiştir.</li>
+              <li><strong>Ön Bilgiyi Varsaymak:</strong> Başta tek bir tanılayıcı soru sorulup örneğin zorluğu öğrenci düzeyine göre ayarlanmalıdır.</li>
+              <li><strong>Gönüllülere Bırakmak:</strong> Önce her öğrencinin bireysel yanıt üretmesi, ardından eşiyle kararını karşılaştırması sağlanmalıdır.</li>
+            </ul>`
+          },
+          {
+            label: "Bölüm Sonu Değerlendirme (2/2) • Dersin Ortasına Gelindiğinde Süre Daralırsa",
+            scenario: `20 dakikalık bir uygulama dersi yürüten Deniz Öğretmen, konuyu anlattıktan sonra sınıfa yalnızca <em>"Herkes anladı mı?"</em> diye sorar; kimse ses çıkarmayınca konunun anlaşıldığını varsayar. Ancak sınıf içi uygulamaya geçildiğinde öğrencilerin çoğunun aynı hatayı yaptığını fark eder ve konuyu yeniden anlatınca dersin bitmesine sadece <strong>3 dakika</strong> kalır. Elinde hem <strong>ek bir yedek örnek</strong> hem de her öğrencinin tek başına karar ve gerekçe yazacağı <strong>ders sonu bireysel ölçme sorusu (çıkış bileti)</strong> vardır.`,
+            prompt: "4. bölümdeki sınıf içi müdahale ve ders planı kontrol kurallarına göre, Deniz Öğretmen’in kalan 3 dakikada yapması gereken en doğru hamle hangisidir?",
+            options: [
+              "Ders sonu ölçme sorusunu iptal edip kalan 3 dakikada hızla ek yedek örneği kendisi çözerek dersi bitirmelidir.",
+              "'Anlaşıldı mı?' sorusunu tekrar sormalı ve ses çıkmazsa kalan süreyi boş bırakarak dersi erken bitirmelidir.",
+              "Ek yedek örneği planından çıkarmalı; kalan süreyi her öğrencinin tek başına bir karar ve gerekçe yazacağı ders sonu bireysel ölçme sorusuna (çıkış biletine) ayırarak değerlendirmeyi korumalıdır.",
+              "Ders sonu ölçme sorusunu ödev olarak vermeli ve kalan 3 dakikada bir sonraki haftanın yeni konusuna giriş yapmalıdır."
+            ],
+            correctIndex: 2,
+            analysis: `<ul>
+              <li><strong>"Anlaşıldı mı?" Tuzağı:</strong> Öğrencilerin sessizliği anladıklarını göstermez; herkese kısa bir uygulama çözdürülerek karar ve gerekçe birlikte kontrol edilmelidir.</li>
+              <li><strong>Süre Daraldığında Alınacak Karar:</strong> Beklenmedik gecikmelerde yedek örnek veya ikinci paylaşım çıkarılır, ancak <strong>ölçme-değerlendirme (çıkış bileti) mutlaka korunur</strong>.</li>
+              <li><strong>Gerekçeyi Görünür Kılmak:</strong> Ders sonunda yalnızca doğru cevabı değil, öğrencinin bu kararı hangi ölçüte dayandırdığını (gerekçesini) yazdığı kısa bir kapanış ölçmesi alınarak sonraki ders buna göre planlanır.</li>
+            </ul>`
+          }
+        ]
+      }
+    ];
+
+    let currentModuleIndex = 0;
+    let currentQuestionIndex = 0;
+    const userState = modulesData.map(m => m.questions.map(() => ({ selected: null, revealed: false })));
+    const letters = ["A", "B", "C", "D"];
+
+    function renderHomeCards() {
+      const grid = document.getElementById("modulesGrid");
+      grid.innerHTML = modulesData.map((mod, idx) => {
+        const solvedCount = userState[idx].filter(s => s.revealed).length;
+        return `
+          <div class="module-card" onclick="openModule(${idx})">
+            <div>
+              <div class="module-top">
+                <span class="module-num">${mod.badge}</span>
+                <span class="module-count">${solvedCount}/${mod.questions.length} Tamamlandı</span>
+              </div>
+              <h3>${mod.title}</h3>
+              <p>${mod.description}</p>
+            </div>
+            <div class="module-footer">
+              <span>Senaryolara Geç (${mod.questions.length} Soru)</span>
+              <span class="arrow">→</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateTopNav(activeKey) {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === String(activeKey));
+      });
+    }
+
+    function goHome() {
+      document.getElementById("homeView").style.display = "block";
+      document.getElementById("quizView").classList.remove("active");
+      updateTopNav("home");
+      renderHomeCards();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openModule(modIdx) {
+      currentModuleIndex = modIdx;
+      currentQuestionIndex = 0;
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("quizView").classList.add("active");
+      updateTopNav(modIdx);
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectQuestion(qIdx) {
+      currentQuestionIndex = qIdx;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const mod = modulesData[currentModuleIndex];
+      const q = mod.questions[currentQuestionIndex];
+      const state = userState[currentModuleIndex][currentQuestionIndex];
+
+      document.getElementById("quizModuleBadge").textContent = mod.badge;
+      document.getElementById("quizModuleTitle").textContent = mod.title;
+
+      const pillsContainer = document.getElementById("stepPills");
+      pillsContainer.innerHTML = mod.questions.map((_, idx) => {
+        const qState = userState[currentModuleIndex][idx];
+        let cls = "step-pill";
+        if (idx === currentQuestionIndex) cls += " active";
+        else if (qState.revealed) cls += " done";
+        return `<button class="${cls}" onclick="selectQuestion(${idx})">Soru ${idx + 1}</button>`;
+      }).join("");
+
+      document.getElementById("scenarioLabel").textContent = q.label;
+      document.getElementById("scenarioText").innerHTML = q.scenario;
+      document.getElementById("questionPrompt").textContent = q.prompt;
+
+      const optionsContainer = document.getElementById("optionsList");
+      optionsContainer.innerHTML = q.options.map((opt, idx) => {
+        let cls = "option-item";
+        if (state.revealed) {
+          cls += " locked";
+          if (idx === q.correctIndex) cls += " correct";
+          else if (idx === state.selected) cls += " wrong";
+        }
+
+        return `
+          <button class="${cls}" onclick="chooseOption(${idx})">
+            <span class="option-badge">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      const analysisBox = document.getElementById("analysisBox");
+      if (state.revealed) {
+        analysisBox.classList.add("visible");
+        document.getElementById("analysisTitle").textContent = `✓ Doğru Cevap: ${letters[q.correctIndex]} Şıkkı — Pedagojik Analiz`;
+        document.getElementById("analysisContent").innerHTML = q.analysis;
+        document.getElementById("revealBtn").style.display = "none";
+      } else {
+        analysisBox.classList.remove("visible");
+        document.getElementById("revealBtn").style.display = "inline-block";
+      }
+
+      document.getElementById("prevBtn").disabled = currentQuestionIndex === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      if (currentQuestionIndex === mod.questions.length - 1) {
+        nextBtn.textContent = "Bölümlere Dön ✓";
+      } else {
+        nextBtn.textContent = "Sonraki Soru →";
+      }
+    }
+
+    function chooseOption(optIdx) {
+      const state = userState[currentModuleIndex][currentQuestionIndex];
+      if (state.revealed) return;
+      state.selected = optIdx;
+      state.revealed = true;
+      renderQuestion();
+      setTimeout(() => {
+        const analysisEl = document.getElementById("analysisBox");
+        if (analysisEl) {
+          analysisEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }, 60);
+    }
+
+    function revealAnswer() {
+      const state = userState[currentModuleIndex][currentQuestionIndex];
+      state.revealed = true;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      const mod = modulesData[currentModuleIndex];
+      if (currentQuestionIndex < mod.questions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        goHome();
+      }
+    }
+
+    function toggleFontSize() {
+      document.body.classList.toggle("large-text");
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    renderHomeCards();
+  </script>
+</body>
+</html>
